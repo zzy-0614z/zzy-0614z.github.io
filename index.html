@@ -1,256 +1,204 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  
-  
-  <title>Hexo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta property="og:type" content="website">
-<meta property="og:title" content="Hexo">
-<meta property="og:url" content="http://example.com/index.html">
-<meta property="og:site_name" content="Hexo">
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>zzy的博客</title><meta name="author" content="zzy"><meta name="copyright" content="zzy"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
+<meta property="og:title" content="zzy的博客">
+<meta property="og:url" content="https://github.com/zzy-0614z/zzy-0614z.github.io/index.html">
+<meta property="og:site_name" content="zzy的博客">
 <meta property="og:locale" content="en_US">
-<meta property="article:author" content="John Doe">
+<meta property="og:image" content="https://github.com/zzy-0614z/zzy-0614z.github.io/img/butterfly-icon.png">
+<meta property="article:author" content="zzy">
 <meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-  
-<link rel="stylesheet" href="/css/style.css">
-
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
-
-  
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
-
-<meta name="generator" content="Hexo 8.1.2"></head>
-
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">Hexo</a>
-      </h1>
+<meta name="twitter:image" content="https://github.com/zzy-0614z/zzy-0614z.github.io/img/butterfly-icon.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/zzy-0614z/zzy-0614z.github.io/img/favicon.png"><link rel="canonical" href="https://github.com/zzy-0614z/zzy-0614z.github.io/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/zzy-0614z/zzy-0614z.github.io/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
       
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
-      </nav>
-      <nav id="sub-nav">
-        
-        
-          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
-        
-        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
-      </div>
-    </div>
-  </div>
-</header>
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
 
-      <div class="outer">
-        <section id="main">
-  
-    <article id="post-zzy" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/21/zzy/" class="article-date">
-  <time class="dt-published" datetime="2026-12-21T13:29:40.000Z" itemprop="datePublished">2026-12-21</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/21/zzy/">zzy</a>
-    </h1>
-  
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
 
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
       
-        <p>观《奇迹·笨小孩》有感</p>
-<p>看完《奇迹·笨小孩》这部电影，我深受触动。影片没有惊天动地的传奇，只讲述了普通人在绝境中坚守本心、踏实劳动、奋力拼搏的故事，让我对劳动的意义有了全新的理解。所谓奇迹，从不是运气的馈赠，而是日复一日的勤恳劳动与永不言弃的坚持。</p>
-<p>故事发生在深圳，二十岁的少年景浩父母早逝，独自抚养患有先天性心脏病的妹妹。为了凑齐妹妹的手术费，身处绝境的他没有抱怨命运不公，更没有投机取巧，而是毅然选择咬牙打拼。机缘巧合下，他接手了手机零件拆解的订单，开启了艰难的创业之路。前路布满荆棘，资金短缺、时间紧迫、政策变动、合作遇阻，无数难题接踵而至，但景浩始终脚踏实地，用双手对抗苦难。</p>
-<p>最打动我的，是影片中普通人的劳动微光。景浩身兼数职，白天带队加工零件，夜晚高空作业谋生，熬夜修改拆解方案，哪怕伤痕累累也从未停歇。他召集的团队，都是生活里的平凡小人物：年迈的老人、失业的工人、内向的青年。他们看似普通，甚至不被看好，却凭着认真踏实的态度、精益求精的坚持，一点点打磨产品、攻克难关。没有一蹴而就的成功，只有日复一日的劳作，每一个合格的零件，都是他们汗水与坚守的见证。</p>
-<p>这部影片让我深刻领悟到劳动教育的真谛。如今我们生活安逸，常常忽视劳动的价值，总想寻求捷径、畏惧付出。但景浩和团队用行动告诉我们：笨办法，恰恰是最稳妥的办法。劳动从无高低贵贱之分，脚踏实地的付出、坚持不懈的耕耘，就是最珍贵的成长。所有看似幸运的奇迹，本质都是全力以赴的劳动。正是一点一滴的实干，让绝境翻盘，让平凡人生绽放光彩。</p>
-<p>作为新时代青少年，我们不必渴求天赋异禀，更不必幻想一蹴而就。学习中的积累、生活中的耕耘、成长中的坚持，都是劳动的意义。青春最动人的底色是奋斗，人生最可靠的底气是实干。</p>
-<p>往后余生，我愿做踏实的“笨小孩”，摒弃浮躁、脚踏实地，以劳动锤炼自我，以坚持奔赴山海，用平凡的双手，创造属于自己的人生</p>
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
 
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/21/zzy/" data-id="cuidN-iFdfBsjN5BH8T8lQ3_L" data-title="zzy" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
 
-
-
-  
-    <article id="post-hello-world" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/21/hello-world/" class="article-date">
-  <time class="dt-published" datetime="2026-12-21T12:56:20.776Z" itemprop="datePublished">2026-12-21</time>
-</a>
+      const theme = saveToLocal.get('theme')
     
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
         
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/21/hello-world/">Hello World</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
       
-        <p>Welcome to <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
-
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
       
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/21/hello-world/" data-id="cuidD0oqTK1GED7ndm2kMuaEt" data-title="Hello World" class="article-share-link"><span class="fa fa-share">Share</span></a>
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zzy-0614z/zzy-0614z.github.io/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More',
+    errorText: 'Failed to load gallery'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'zzy的博客',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div class="page" id="body-wrap"><header class="full_page" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zzy-0614z/zzy-0614z.github.io/"><span class="site-name">zzy的博客</span></a></span><div id="menus"></div></nav><div id="site-info"><h1 id="site-title">zzy的博客</h1></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/zzy-0614z/zzy-0614z.github.io/2026/12/22/zzy2-md/" title="《乐业中国2022》观后感">《乐业中国2022》观后感</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2026-12-22T12:45:13.000Z" title="Created 2026-12-22 20:45:13">2026-12-22</time></span></div><div class="content">看完《乐业中国2022》，最打动我的不是某个职业听起来多么光鲜，而是它把“工作”还原成了每个人真实生活的一部分。纪录片围绕“起跑线”“落脚点”“在路上”“志千里”四个主题，讲述了八位普通职场人的故事，他们年龄不同、处境不同，却都在用自己的方式回答同一个问题：工作除了谋生，还能带给人什么。片中有刚站上就业起跑线的职校女孩王星星，也有辞去稳定工作去景德镇尝试把爱好变成事业的廖崇阳；有在上海做陪诊员、扛起家庭责任的牛森森，也有回到家乡保护野生动物的初雯雯；还有奔波在路上的卡车夫妇、肩负使命的试飞员孙康宁，以及93岁仍站上舞台的郑小瑛和守护听障儿童的语言康复师赵小平。这些故事并不悬浮，它们有压力、有焦虑，也有疲惫和不舍，但正是在这些真实处境里，人依然选择向前。让我印象最深的是，纪录片没有简单地把“乐业”讲成“找到一份好工作”。乐业更像是人在职业中找到价值感：有人为了家人坚持，有人为了理想选择另一条路，有人把普通岗位做成了责任，也有人用一生守护一份热爱。工作不只是简历上的一行经历，它连接着家庭、城市、社会，也塑造着一个人看待世界的方式。《乐业中国2022》的可贵之处，在于它看见了普通人的努...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/zzy-0614z/zzy-0614z.github.io/2026/12/21/zzy/" title="观《奇迹·笨小孩》有感">观《奇迹·笨小孩》有感</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">Created</span><time datetime="2026-12-21T13:29:40.000Z" title="Created 2026-12-21 21:29:40">2026-12-21</time></span></div><div class="content">观《奇迹·笨小孩》有感 看完《奇迹·笨小孩》这部电影，我深受触动。影片没有惊天动地的传奇，只讲述了普通人在绝境中坚守本心、踏实劳动、奋力拼搏的故事，让我对劳动的意义有了全新的理解。所谓奇迹，从不是运气的馈赠，而是日复一日的勤恳劳动与永不言弃的坚持。 故事发生在深圳，二十岁的少年景浩父母早逝，独自抚养患有先天性心脏病的妹妹。为了凑齐妹妹的手术费，身处绝境的他没有抱怨命运不公，更没有投机取巧，而是毅然选择咬牙打拼。机缘巧合下，他接手了手机零件拆解的订单，开启了艰难的创业之路。前路布满荆棘，资金短缺、时间紧迫、政策变动、合作遇阻，无数难题接踵而至，但景浩始终脚踏实地，用双手对抗苦难。 最打动我的，是影片中普通人的劳动微光。景浩身兼数职，白天带队加工零件，夜晚高空作业谋生，熬夜修改拆解方案，哪怕伤痕累累也从未停歇。他召集的团队，都是生活里的平凡小人物：年迈的老人、失业的工人、内向的青年。他们看似普通，甚至不被看好，却凭着认真踏实的态度、精益求精的坚持，一点点打磨产品、攻克难关。没有一蹴而就的成功，只有日复一日的劳作，每一个合格的零件，都是他们汗水与坚守的见证。 这部影片让我深刻领悟到劳动...</div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/zzy-0614z/zzy-0614z.github.io/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/zzy-0614z/zzy-0614z.github.io/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">zzy</div><div class="author-info-description"></div><div class="site-data"><a href="/zzy-0614z/zzy-0614z.github.io/archives/"><div class="headline">Articles</div><div class="length-num">2</div></a><a href="/zzy-0614z/zzy-0614z.github.io/tags/"><div class="headline">Tags</div><div class="length-num">0</div></a><a href="/zzy-0614z/zzy-0614z.github.io/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/zzy-0614z/zzy-0614z.github.io/2026/12/22/zzy2-md/" title="《乐业中国2022》观后感">《乐业中国2022》观后感</a><time datetime="2026-12-22T12:45:13.000Z" title="Created 2026-12-22 20:45:13">2026-12-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/zzy-0614z/zzy-0614z.github.io/2026/12/21/zzy/" title="观《奇迹·笨小孩》有感">观《奇迹·笨小孩》有感</a><time datetime="2026-12-21T13:29:40.000Z" title="Created 2026-12-21 21:29:40">2026-12-21</time></div></div></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>Archives</span></div>
+  
+    <ul class="card-archive-list">
       
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zzy-0614z/zzy-0614z.github.io/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
       
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-
-
-</section>
-        
-          <aside id="sidebar">
-  
-    
-
-  
-    
-
-  
-    
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Archives</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Recent Posts</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2026/12/21/zzy/">zzy</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/21/hello-world/">Hello World</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2026 John Doe<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
-
-
-<script src="/js/jquery-3.6.4.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
-  </div>
-</body>
-</html>
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">2</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-22T14:08:43.895Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By zzy</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/zzy-0614z/zzy-0614z.github.io/js/utils.js?v=5.7.3"></script><script src="/zzy-0614z/zzy-0614z.github.io/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
